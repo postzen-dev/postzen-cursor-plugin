@@ -1,6 +1,6 @@
 # PostZen
 
-Cursor plugin that connects agents to [PostZen](https://www.postzen.dev) through PostZen's hosted [Model Context Protocol](https://modelcontextprotocol.io/) server at `https://mcp.postzen.dev/mcp`.
+Cursor plugin that connects agents to [PostZen](https://www.postzen.dev/?utm_source=cursor&utm_medium=plugin&utm_campaign=postzen-cursor-plugin) through PostZen's hosted [Model Context Protocol](https://modelcontextprotocol.io/) server at `https://mcp.postzen.dev/mcp`.
 
 Schedule and publish social media posts across 10 platforms — X (Twitter), Instagram, TikTok, LinkedIn, Facebook, YouTube, Threads, Pinterest, Bluesky, and Telegram — without leaving Cursor. The plugin bundles the MCP server plus workflow skills for drafting and adapting content per platform, uploading media, filling posting queues, connecting accounts, and building analytics reports.
 
@@ -12,7 +12,7 @@ Schedule and publish social media posts across 10 platforms — X (Twitter), Ins
 
 Or run `/add-plugin postzen` in chat.
 
-Don't have a PostZen account? Sign up at [postzen.dev](https://www.postzen.dev) and connect your social accounts in the [dashboard](https://app.postzen.dev) — or let the agent walk you through it with the `postzen-connect` skill.
+Don't have a PostZen account? Sign up at [postzen.dev](https://www.postzen.dev/?utm_source=cursor&utm_medium=plugin&utm_campaign=postzen-cursor-plugin) and connect your social accounts in the [dashboard](https://app.postzen.dev/?utm_source=cursor&utm_medium=plugin&utm_campaign=postzen-cursor-plugin) — or let the agent walk you through it with the `postzen-connect` skill.
 
 ## MCP
 
@@ -93,8 +93,8 @@ Add these three posts to my queue
 
 ## Docs
 
-- PostZen: https://www.postzen.dev
-- Dashboard: https://app.postzen.dev
+- PostZen: https://www.postzen.dev/?utm_source=cursor&utm_medium=plugin&utm_campaign=postzen-cursor-plugin
+- Dashboard: https://app.postzen.dev/?utm_source=cursor&utm_medium=plugin&utm_campaign=postzen-cursor-plugin
 - API docs: https://docs.postzen.dev
 - Agent quickstart: https://www.postzen.dev/agent-quickstart.md
 - Status: https://status.postzen.dev
