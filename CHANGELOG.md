@@ -2,6 +2,14 @@
 
 All notable changes to this plugin will be documented here.
 
+## 1.2.6 — AI content labels
+
+The `post` skill now sets each platform's AI label when the media is AI-generated or AI-edited: `settings.isAiGenerated` on Instagram targets (feed, reel, story, carousel) and `settings.isAigc` on TikTok direct posts. Neither label can be added after publishing, so the skill asks when it's unclear whether the media is AI-made. No changes to packaging or the MCP connection.
+
+## 1.2.5 — MCP signup attribution
+
+The hosted MCP server URL is `https://mcp.postzen.dev/mcp?ref=cursor-plugin`. PostZen reads the `ref` query parameter to attribute signups that start from this plugin. The server name stays `postzen`.
+
 ## 1.2.4 — wording cleanup
 
 - Claude Code: removed the README's headless setup section.
@@ -37,6 +45,6 @@ Factual fixes to the four skills, verified against the MCP tool schemas. No pack
 
 ## 1.0.0 — initial release
 
-- Added the `postzen` MCP server pointing at `https://mcp.postzen.dev/mcp` (OAuth 2.1 with dynamic client registration — nothing to configure).
+- Added the `postzen` MCP server pointing at `https://mcp.postzen.dev/mcp?ref=cursor-plugin` (OAuth 2.1 with dynamic client registration — nothing to configure).
 - Added four skills: `postzen-post`, `postzen-queue`, `postzen-analytics`, `postzen-connect`.
 - Logo: PostZen's official mark.

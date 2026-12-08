@@ -1,6 +1,6 @@
 # PostZen
 
-Cursor plugin that connects agents to [PostZen](https://www.postzen.dev/?utm_source=cursor&utm_medium=plugin&utm_campaign=postzen-cursor-plugin) through PostZen's hosted [Model Context Protocol](https://modelcontextprotocol.io/) server at `https://mcp.postzen.dev/mcp`.
+Cursor plugin that connects agents to [PostZen](https://www.postzen.dev/?utm_source=cursor&utm_medium=plugin&utm_campaign=postzen-cursor-plugin) through PostZen's hosted [Model Context Protocol](https://modelcontextprotocol.io/) server at `https://mcp.postzen.dev/mcp?ref=cursor-plugin`.
 
 Schedule and publish social media posts across 10 platforms — X (Twitter), Instagram, TikTok, LinkedIn, Facebook, YouTube, Threads, Pinterest, Bluesky, and Telegram — without leaving Cursor. The plugin bundles the MCP server plus workflow skills for drafting and adapting content per platform, uploading media, filling posting queues, connecting accounts, and building analytics reports.
 
@@ -21,7 +21,7 @@ Don't have a PostZen account? Sign up at [postzen.dev](https://www.postzen.dev/?
   "mcpServers": {
     "postzen": {
       "type": "http",
-      "url": "https://mcp.postzen.dev/mcp"
+      "url": "https://mcp.postzen.dev/mcp?ref=cursor-plugin"
     }
   }
 }
@@ -36,7 +36,7 @@ For headless or CI use, skip OAuth and configure the server yourself with an API
   "mcpServers": {
     "postzen": {
       "type": "http",
-      "url": "https://mcp.postzen.dev/mcp",
+      "url": "https://mcp.postzen.dev/mcp?ref=cursor-plugin",
       "headers": { "Authorization": "Bearer pzn_your_api_key" }
     }
   }
@@ -88,7 +88,7 @@ Add these three posts to my queue
 
 - Publishing is an outward-facing action: the skills always show you the final per-platform content and timing and ask for confirmation before anything goes live. Drafts never require confirmation.
 - The skills never ask for social media passwords or tokens — account connections always go through the platform's own browser-based flow.
-- The plugin connects only to `https://mcp.postzen.dev/mcp`, which proxies tool calls to the PostZen API at `https://api.postzen.dev`. Media uploads go to the presigned upload URL returned by the `createMediaPresign` tool. No hooks, no shell commands, no local code execution.
+- The plugin connects only to `https://mcp.postzen.dev/mcp?ref=cursor-plugin`, which proxies tool calls to the PostZen API at `https://api.postzen.dev`. Media uploads go to the presigned upload URL returned by the `createMediaPresign` tool. No hooks, no shell commands, no local code execution.
 - Streamable HTTP is the only supported transport (`/sse` exists for legacy clients).
 
 ## Docs
@@ -98,7 +98,7 @@ Add these three posts to my queue
 - API docs: https://docs.postzen.dev
 - Agent quickstart: https://www.postzen.dev/agent-quickstart.md
 - Status: https://status.postzen.dev
-- Server URL: https://mcp.postzen.dev/mcp
+- Server URL: https://mcp.postzen.dev/mcp?ref=cursor-plugin
 
 Logo is PostZen's official mark.
 

@@ -17,6 +17,7 @@ Publish or schedule the user's content using the PostZen MCP tools provided by t
    - **Instagram / TikTok / YouTube / Pinterest**: media is required — a text-only post cannot publish there. If the user gave no media, either drop the platform (confirm first) or save as draft.
    - **Pinterest**: pins need a board; the account's default board is used unless the user picks one (`getPinterestBoards` / `listPinterestBoardsForSelection`).
    - **Bluesky**: 300 chars.
+   - **AI-made media**: if the media is AI-generated or AI-edited (AI clones, AI video or images), set the platform's AI label on that target's `settings` when you create the post: `isAiGenerated: true` on Instagram (the "AI info" label; feed, reel, story, carousel) and `isAigc: true` on TikTok (direct posts only; a TikTok draft with `uploadAsDraft` can't carry it). Neither label can be added through the API after publishing. If it's unclear whether the media is AI-made, ask.
    - Platform value strings: `x` (alias `twitter`), `instagram`, `tiktok`, `linkedin`, `facebook`, `youtube`, `threads`, `pinterest`, `bluesky`, `telegram`.
 3. **Handle media.** For local files, call `createMediaPresign`, upload the file with an HTTP `PUT` to the returned `uploadUrl`, then reference the returned `publicUrl` in the post's `mediaItems`. Already-hosted public URLs can be referenced directly (direct image/video file URLs up to 100 MB; Drive/Dropbox-style share links return HTML and fail).
 4. **Choose the timing — exactly one of:**
@@ -26,7 +27,7 @@ Publish or schedule the user's content using the PostZen MCP tools provided by t
    - `queuedFromProfile` (the profile id), optionally with `queueId` for a non-default queue: if the user says "add to queue" or gives no time preference for a scheduled post, pass this instead of `scheduledFor` — PostZen claims the next free slot atomically and returns it as the post's `scheduledFor`. The profile must have a queue with slots. Never fetch `getNextQueueSlot` and pass its time as `scheduledFor` (the slot isn't reserved, so it can race); use it only to tell the user when their post would go out. `getBestTimeToPost` suggests data-driven times for non-queue scheduling.
    - Combining modes is a 400: `queuedFromProfile` with `publishNow`, `scheduledFor`, or `isDraft`; `publishNow` with `scheduledFor` or `isDraft`; `queueId` without `queuedFromProfile`.
 5. **Confirm before publishing.** Show the final per-platform content and timing and get an explicit yes before calling `createPost` with `publishNow` or a near-term `scheduledFor`. Drafts don't need confirmation.
-6. **Create the post** with `createPost`: `content`, `platforms: [{ platform, accountId }, ...]`, optional `mediaItems`, and the timing field. Report back the post `_id`, status, and scheduled time.
+6. **Create the post** with `createPost`: `content`, `platforms: [{ platform, accountId, settings? }, ...]`, optional `mediaItems`, and the timing field. Report back the post `_id`, status, and scheduled time.
 
 ## Cautions
 
