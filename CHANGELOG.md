@@ -2,6 +2,11 @@
 
 All notable changes to this plugin will be documented here.
 
+## 1.2.7 — README cleanup
+
+- Claude Code: removed the README's Development section, which showed a clone-and-run command. Contributors work in `postzen-dev/postzen-plugins`. No changes to skills or the MCP connection.
+- Grok, Cursor and Codex: version bump only.
+
 ## 1.2.6 — AI content labels
 
 The `post` skill now sets each platform's AI label when the media is AI-generated or AI-edited: `settings.isAiGenerated` on Instagram targets (feed, reel, story, carousel) and `settings.isAigc` on TikTok direct posts. Neither label can be added after publishing, so the skill asks when it's unclear whether the media is AI-made. No changes to packaging or the MCP connection.
